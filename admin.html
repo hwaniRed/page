@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 콘솔</title>
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="row">
+          <span class="brand">관리자 콘솔</span>
+          <span class="muted">반응형 • Firebase Auth/Firestore/Storage</span>
+        </div>
+        <div class="row">
+          <a class="btn" href="index.html">링크 페이지 보기</a>
+          <button id="logoutBtn" class="btn">로그아웃</button>
+        </div>
+      </header>
+
+      <div class="shell">
+        <!-- NAV -->
+        <nav class="nav" aria-label="설정 메뉴">
+          <button class="tab active" data-view="pages">1. 페이지 관리</button>
+          <button class="tab" data-view="links">2. 링크 관리</button>
+          <button class="tab" data-view="account">3. 계정 관리</button>
+          <button class="tab" data-view="support">4. 고객센터</button>
+        </nav>
+
+        <!-- CONTENT -->
+        <section>
+          <!-- Pages View -->
+          <div id="view-pages" class="view active">
+            <article class="panel">
+              <h2>페이지 목록</h2>
+              <div class="hstack">
+                <button id="pageCreateBtn" class="btn primary">
+                  페이지 생성
+                </button>
+                <span class="muted" id="pageCount"></span>
+              </div>
+              <div id="pageList" class="list" style="margin-top: 12px"></div>
+            </article>
+
+            <article class="panel">
+              <h2>페이지 상세 정보</h2>
+              <div class="grid">
+                <div class="grid-2">
+                  <label
+                    >페이지명
+                    <input type="text" id="pgName" placeholder="예: 내 링크"
+                  /></label>
+                  <label
+                    >페이지 타이틀
+                    <input
+                      type="text"
+                      id="pgTitle"
+                      placeholder="브라우저 탭 제목"
+                  /></label>
+                </div>
+                <label
+                  >페이지 설명
+                  <textarea
+                    id="pgDesc"
+                    placeholder="검색/공유용 요약"
+                  ></textarea>
+                </label>
+
+                <div class="grid-2">
+                  <label class="hstack"
+                    ><input type="checkbox" id="pgBgVisible" /> 배경 이미지
+                    보이기</label
+                  >
+                  <label
+                    >페이지 배경 색깔
+                    <input type="color" id="pgBgColor" value="#0b1220"
+                  /></label>
+                </div>
+
+                <div class="grid-2">
+                  <label
+                    >페이지 템플릿 선택
+                    <select id="pgTemplate">
+                      <option value="classic">Classic</option>
+                      <option value="cards">Cards</option>
+                      <option value="minimal">Minimal</option>
+                    </select>
+                  </label>
+
+                  <label
+                    >페이지 배경 이미지
+                    <div class="hstack">
+                      <input type="file" id="pgBgFile" accept="image/*" />
+                      <button id="pgBgUpload" class="btn">업로드</button>
+                      <button id="pgBgDelete" class="btn danger">삭제</button>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="hstack">
+                  <button id="pgSave" class="btn primary">저장</button>
+                  <span class="muted" id="pgSaved"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <h2>페이지 미리보기</h2>
+              <iframe
+                id="pgPreview"
+                class="preview"
+                title="페이지 미리보기"
+              ></iframe>
+            </article>
+          </div>
+
+          <!-- Links View -->
+          <div id="view-links" class="view">
+            <article class="panel">
+              <h2>링크 목록</h2>
+              <div class="hstack">
+                <button id="linkCreateBtn" class="btn primary">
+                  링크 생성
+                </button>
+                <span class="muted" id="linkCount"></span>
+              </div>
+              <div id="linkList" class="list" style="margin-top: 12px"></div>
+              <div class="muted" style="margin-top: 8px">
+                항목을 드래그하여 순서를 변경할 수 있습니다 (최대 100개).
+              </div>
+            </article>
+
+            <article class="panel">
+              <h2>링크 상세 정보</h2>
+              <div class="grid">
+                <div class="grid-2">
+                  <label
+                    >링크명
+                    <input type="text" id="lkName" placeholder="예: GitHub"
+                  /></label>
+                  <label
+                    >링크 URL
+                    <input type="url" id="lkUrl" placeholder="https://"
+                  /></label>
+                </div>
+                <label class="hstack"
+                  ><input type="checkbox" id="lkVisible" /> 보이기</label
+                >
+
+                <label
+                  >링크 썸네일 이미지
+                  <div class="hstack">
+                    <img id="lkThumb" class="thumb" alt="썸네일 미리보기" />
+                    <input type="file" id="lkFile" accept="image/*" />
+                    <button id="lkUpload" class="btn">업로드/수정</button>
+                  </div>
+                </label>
+
+                <div class="hstack">
+                  <button id="lkSave" class="btn primary">저장</button>
+                  <button id="lkDelete" class="btn danger">삭제</button>
+                  <span class="muted" id="lkSaved"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Account View -->
+          <div id="view-account" class="view">
+            <article class="panel">
+              <h2>계정 관리</h2>
+              <div class="grid-2">
+                <label>아이디 <input type="text" id="accId" disabled /></label>
+                <label
+                  >계정 상태 (유료 사용 기간)
+                  <input
+                    type="text"
+                    id="accPlan"
+                    placeholder="예: 2026-12-31 까지"
+                /></label>
+              </div>
+              <div class="hstack" style="margin-top: 8px">
+                <button id="accSave" class="btn primary">저장</button>
+                <span class="muted" id="accSaved"></span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Support View -->
+          <div id="view-support" class="view">
+            <article class="panel">
+              <h2>1:1 문의</h2>
+              <div class="grid">
+                <label
+                  >문의 내용
+                  <textarea
+                    id="spq"
+                    placeholder="문의하실 내용을 입력해주세요"
+                  ></textarea>
+                </label>
+                <div class="hstack">
+                  <button id="spqSend" class="btn primary">보내기</button>
+                  <span class="muted" id="spqStatus"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module">
+      // Firebase SDKs
+      import {
+        db,
+        collection,
+        addDoc,
+        getDoc,
+        getDocs,
+        setDoc,
+        updateDoc,
+        deleteDoc,
+        onAuthStateChanged,
+        auth,
+        query,
+        doc,
+        orderBy,
+      } from "./firebase/firebase.js";
+
+      const $ = (s, el = document) => el.querySelector(s);
+      const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+      // Tabs
+      $$(".tab").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          $$(".tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const key = btn.dataset.view;
+          $$(".view").forEach((v) => v.classList.remove("active"));
+          $("#view-" + key).classList.add("active");
+        })
+      );
+
+      // State
+      let uid = null;
+      let currentPageId = null;
+      let pages = []; // [{id,name,title,description,bgVisible,bgColor,bgImageUrl,template,updatedAt}]
+      let links = []; // of current page: [{id,label,url,visible,order,thumbUrl}]
+      const MAX_LINKS = 100;
+
+      // Elements (Pages)
+      const pageListEl = $("#pageList");
+      const pageCountEl = $("#pageCount");
+      const pgName = $("#pgName");
+      const pgTitle = $("#pgTitle");
+      const pgDesc = $("#pgDesc");
+      const pgBgVisible = $("#pgBgVisible");
+      const pgBgColor = $("#pgBgColor");
+      const pgTemplate = $("#pgTemplate");
+      const pgBgFile = $("#pgBgFile");
+      const pgBgUpload = $("#pgBgUpload");
+      const pgBgDelete = $("#pgBgDelete");
+      const pgSave = $("#pgSave");
+      const pgSaved = $("#pgSaved");
+      const pgPreview = $("#pgPreview");
+
+      // Elements (Links)
+      const linkListEl = $("#linkList");
+      const linkCountEl = $("#linkCount");
+      const lkName = $("#lkName");
+      const lkUrl = $("#lkUrl");
+      const lkVisible = $("#lkVisible");
+      const lkThumb = $("#lkThumb");
+      const lkFile = $("#lkFile");
+      const lkUpload = $("#lkUpload");
+      const lkSave = $("#lkSave");
+      const lkDelete = $("#lkDelete");
+      const lkSaved = $("#lkSaved");
+
+      // Elements (Account)
+      const accId = $("#accId");
+      const accPlan = $("#accPlan");
+      const accSave = $("#accSave");
+      const accSaved = $("#accSaved");
+
+      // Support
+      const spq = $("#spq");
+      const spqSend = $("#spqSend");
+      const spqStatus = $("#spqStatus");
+
+      // Logout
+      $("#logoutBtn").addEventListener("click", async () => {
+        await signOut(auth);
+      });
+
+      // Auth Guard
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          location.href = "login.html";
+          return;
+        }
+        uid = user.uid;
+        accId.value = user.email || user.uid;
+        await loadPages();
+        if (pages.length) selectPage(pages[0].id);
+        else await createPage();
+        await loadAccount();
+      });
+
+      // ---- Pages ----
+      async function loadPages() {
+        const snap = await getDocs(collection(db, "users", uid, "pages"));
+        pages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderPageList();
+      }
+
+      function renderPageList() {
+        pageListEl.innerHTML = "";
+        pageCountEl.textContent = pages.length ? `(${pages.length}개)` : "";
+        if (!pages.length) {
+          const div = document.createElement("div");
+          div.className = "empty";
+          div.textContent =
+            "페이지가 없습니다. “페이지 생성” 버튼을 눌러 추가하세요.";
+          pageListEl.appendChild(div);
+          return;
+        }
+        pages.forEach((p) => {
+          const el = document.createElement("div");
+          el.className = "item";
+          el.dataset.id = p.id;
+          el.innerHTML = `<span class="name">${
+            p.name || "(이름 없음)"
+          }</span><span class="badge">${p.template || "classic"}</span>`;
+          if (p.id === currentPageId)
+            el.style.outline = "2px solid var(--ring)";
+          el.addEventListener("click", () => selectPage(p.id));
+          pageListEl.appendChild(el);
+        });
+      }
+
+      async function createPage() {
+        const docRef = await addDoc(collection(db, "users", uid, "pages"), {
+          name: "내 링크",
+          title: "내 링크 모음",
+          description: "",
+          bgVisible: false,
+          bgColor: "#0b1220",
+          bgImageUrl: "",
+          template: "classic",
+          updatedAt: Date.now(),
+        });
+        await loadPages();
+        selectPage(docRef.id);
+      }
+
+      $("#pageCreateBtn").addEventListener("click", createPage);
+
+      async function selectPage(id) {
+        currentPageId = id;
+        renderPageList();
+        const p = pages.find((x) => x.id === id);
+        if (!p) return;
+        pgName.value = p.name || "";
+        pgTitle.value = p.title || "";
+        pgDesc.value = p.description || "";
+        pgBgVisible.checked = !!p.bgVisible;
+        pgBgColor.value = p.bgColor || "#0b1220";
+        pgTemplate.value = p.template || "classic";
+        pgSaved.textContent = "";
+        refreshPreview();
+        await loadLinks();
+      }
+
+      function refreshPreview() {
+        // 간단 프리뷰: 현재 페이지 설정을 쿼리로 index.html에 전달
+        const url = new URL(
+          location.origin +
+            location.pathname.replace("admin.html", "index.html")
+        );
+        url.searchParams.set("template", pgTemplate.value);
+        url.searchParams.set("bgColor", pgBgColor.value);
+        url.searchParams.set("bgVisible", String(pgBgVisible.checked));
+        url.searchParams.set("pageId", currentPageId || "");
+        pgPreview.src = url.toString();
+      }
+
+      [pgName, pgTitle, pgDesc, pgBgVisible, pgBgColor, pgTemplate].forEach(
+        (el) => {
+          el.addEventListener("input", () => {
+            pgSaved.textContent = "";
+            refreshPreview();
+          });
+          el.addEventListener("change", () => {
+            pgSaved.textContent = "";
+            refreshPreview();
+          });
+        }
+      );
+
+      pgSave.addEventListener("click", async () => {
+        if (!currentPageId) return;
+        await updateDoc(doc(db, "users", uid, "pages", currentPageId), {
+          name: pgName.value.trim(),
+          title: pgTitle.value.trim(),
+          description: pgDesc.value.trim(),
+          bgVisible: pgBgVisible.checked,
+          bgColor: pgBgColor.value,
+          template: pgTemplate.value,
+          updatedAt: Date.now(),
+        });
+        await loadPages();
+        pgSaved.textContent = "저장됨";
+      });
+
+      // Background image upload/delete
+      pgBgUpload.addEventListener("click", async () => {
+        const f = pgBgFile.files?.[0];
+        if (!f || !currentPageId) return alert("파일을 선택하세요.");
+        const key = `users/${uid}/pages/${currentPageId}/bg/${Date.now()}_${
+          f.name
+        }`;
+        const r = ref(storage, key);
+        await uploadBytes(r, f);
+        const url = await getDownloadURL(r);
+        await updateDoc(doc(db, "users", uid, "pages", currentPageId), {
+          bgImageUrl: url,
+          updatedAt: Date.now(),
+        });
+        const i = pages.findIndex((p) => p.id === currentPageId);
+        if (i >= 0) {
+          pages[i].bgImageUrl = url;
+        }
+        pgSaved.textContent = "배경 이미지 업로드 완료";
+        refreshPreview();
+      });
+
+      pgBgDelete.addEventListener("click", async () => {
+        if (!currentPageId) return;
+        const p = pages.find((x) => x.id === currentPageId);
+        if (!p?.bgImageUrl) return;
+        try {
+          const r = ref(storage, p.bgImageUrl);
+          await deleteObject(r);
+        } catch {} // 공개 URL로는 참조를 못찾을 수 있어 Firestore만 비우는 것으로 마무리
+        await updateDoc(doc(db, "users", uid, "pages", currentPageId), {
+          bgImageUrl: "",
+          updatedAt: Date.now(),
+        });
+        p.bgImageUrl = "";
+        pgSaved.textContent = "배경 이미지 삭제됨";
+        refreshPreview();
+      });
+
+      // ---- Links ----
+      async function loadLinks() {
+        if (!currentPageId) return;
+        const q = query(
+          collection(db, "users", uid, "pages", currentPageId, "links"),
+          orderBy("order", "asc")
+        );
+        const snap = await getDocs(q);
+        links = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderLinkList();
+        renderLinkDetail(null);
+      }
+
+      function renderLinkList() {
+        linkListEl.innerHTML = "";
+        linkCountEl.textContent = links.length
+          ? `(${links.length}/${MAX_LINKS})`
+          : "";
+        if (!links.length) {
+          const div = document.createElement("div");
+          div.className = "empty";
+          div.textContent = "링크가 없습니다. “링크 생성”을 눌러 추가하세요.";
+          linkListEl.appendChild(div);
+          return;
+        }
+
+        links.forEach((it, idx) => {
+          const el = document.createElement("div");
+          el.className = "item";
+          el.draggable = true;
+          el.dataset.id = it.id;
+          el.dataset.index = String(idx);
+          el.innerHTML = `<img class="thumb" src="${
+            it.thumbUrl || ""
+          }" alt=""/><span class=\"name\">${it.label || "(제목 없음)"} </span>${
+            it.visible === false ? '<span class="badge">숨김</span>' : ""
+          }`;
+          el.addEventListener("click", () => renderLinkDetail(it.id));
+          el.addEventListener("dragstart", (e) => {
+            el.classList.add("dragging");
+            e.dataTransfer.setData("text/plain", String(idx));
+            e.dataTransfer.effectAllowed = "move";
+          });
+          el.addEventListener("dragend", () => el.classList.remove("dragging"));
+          el.addEventListener("dragover", (e) => e.preventDefault());
+          el.addEventListener("drop", (e) => {
+            e.preventDefault();
+            const from = Number(e.dataTransfer.getData("text/plain"));
+            const to = Number(el.dataset.index);
+            reorderLink(from, to);
+          });
+          linkListEl.appendChild(el);
+        });
+      }
+
+      function renderLinkDetail(id) {
+        const it = id ? links.find((x) => x.id === id) : null;
+        lkName.value = it?.label || "";
+        lkUrl.value = it?.url || "";
+        lkVisible.checked = it?.visible !== false;
+        lkThumb.src = it?.thumbUrl || "";
+        lkSaved.textContent = "";
+        lkSave.onclick = async () => {
+          if (!currentPageId) return;
+          if (!id) {
+            // new
+            if (links.length >= MAX_LINKS)
+              return alert("최대 100개까지 등록할 수 있습니다.");
+            const docRef = await addDoc(
+              collection(db, "users", uid, "pages", currentPageId, "links"),
+              {
+                label: lkName.value.trim(),
+                url: lkUrl.value.trim(),
+                visible: lkVisible.checked,
+                thumbUrl: lkThumb.src || "",
+                order: links.length,
+              }
+            );
+            await loadLinks();
+            renderLinkDetail(docRef.id);
+            lkSaved.textContent = "저장됨";
+          } else {
+            await updateDoc(
+              doc(db, "users", uid, "pages", currentPageId, "links", id),
+              {
+                label: lkName.value.trim(),
+                url: lkUrl.value.trim(),
+                visible: lkVisible.checked,
+                thumbUrl: lkThumb.src || "",
+              }
+            );
+            await loadLinks();
+            renderLinkDetail(id);
+            lkSaved.textContent = "저장됨";
+          }
+        };
+        lkDelete.onclick = async () => {
+          if (!id) return;
+          if (!confirm("이 링크를 삭제할까요?")) return;
+          await deleteDoc(
+            doc(db, "users", uid, "pages", currentPageId, "links", id)
+          );
+          await loadLinks();
+          renderLinkDetail(null);
+        };
+      }
+
+      function reorderLink(from, to) {
+        if (from === to) return;
+        const arr = [...links];
+        const [moved] = arr.splice(from, 1);
+        arr.splice(to, 0, moved);
+        links = arr;
+        renderLinkList();
+        // 동기화
+        Promise.all(
+          links.map((it, idx) =>
+            updateDoc(
+              doc(db, "users", uid, "pages", currentPageId, "links", it.id),
+              { order: idx }
+            )
+          )
+        ).catch(console.error);
+      }
+
+      $("#linkCreateBtn").addEventListener("click", () =>
+        renderLinkDetail(null)
+      );
+
+      lkUpload.addEventListener("click", async () => {
+        const f = lkFile.files?.[0];
+        if (!f) return alert("파일을 선택하세요.");
+        if (!currentPageId) return;
+        const id = crypto.randomUUID();
+        const key = `users/${uid}/pages/${currentPageId}/links/${id}_${f.name}`;
+        const r = ref(storage, key);
+        await uploadBytes(r, f);
+        const url = await getDownloadURL(r);
+        lkThumb.src = url;
+        lkSaved.textContent = "썸네일 업로드 완료";
+      });
+
+      // ---- Account ----
+      async function loadAccount() {
+        const snap = await getDoc(doc(db, "users", uid));
+        const data = snap.exists() ? snap.data() : {};
+        accPlan.value = data.plan || "";
+      }
+
+      accSave.addEventListener("click", async () => {
+        await setDoc(
+          doc(db, "users", uid),
+          { plan: accPlan.value.trim() },
+          { merge: true }
+        );
+        accSaved.textContent = "저장됨";
+      });
+
+      // ---- Support ----
+      spqSend.addEventListener("click", async () => {
+        const text = spq.value.trim();
+        if (!text) return;
+        await addDoc(collection(db, "users", uid, "support"), {
+          message: text,
+          createdAt: Date.now(),
+        });
+        spq.value = "";
+        spqStatus.textContent = "접수되었습니다.";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>내 링크 모음</title>
+    <meta name="description" content="심플한 링크 트리 페이지" />
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="내 링크 모음" />
+    <meta property="og:description" content="심플한 링크 트리 페이지" />
+    <meta property="og:image" content="" />
+    <meta name="theme-color" content="#111827" />
+    <style>
+      :root {
+        --bg: #0b1220; /* 배경 */
+        --fg: #e5e7eb; /* 본문 텍스트 */
+        --muted: #9ca3af; /* 보조 텍스트 */
+        --card: #111827; /* 카드 배경 */
+        --ring: #334155; /* 포커스 링 */
+        --brand: #60a5fa; /* 포인트 컬러 */
+        --brand-weak: #1e293b; /* 약한 포인트 */
+        --maxw: 680px;
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f7fafc;
+          --fg: #0f172a;
+          --muted: #475569;
+          --card: #ffffff;
+          --ring: #cbd5e1;
+          --brand: #2563eb;
+          --brand-weak: #e2e8f0;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Pretendard,
+          sans-serif;
+        color: var(--fg);
+        background: radial-gradient(
+            1000px 600px at 10% -10%,
+            rgba(96, 165, 250, 0.08),
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 600px at 110% 0%,
+            rgba(99, 102, 241, 0.08),
+            transparent 60%
+          ),
+          var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 18px;
+      }
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: calc(var(--radius) + 8px);
+        box-shadow: var(--shadow);
+        padding: 28px;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        object-fit: cover;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.25;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+      }
+      .bio {
+        color: var(--muted);
+        margin: 0;
+        font-size: 15px;
+      }
+      .links {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 22px 0 6px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        color: inherit;
+        text-decoration: none;
+        padding: 14px 16px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.06s ease, background 0.2s ease,
+          border-color 0.2s ease, box-shadow 0.2s ease;
+        outline: none;
+        position: relative;
+      }
+      .btn:focus {
+        box-shadow: 0 0 0 3px var(--brand-weak);
+        border-color: var(--ring);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+      .btn svg {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        opacity: 0.9;
+      }
+      .btn .label {
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .btn .hint {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .theme {
+        display: flex;
+        gap: 8px;
+      }
+      .chip {
+        border: 1px dashed var(--ring);
+        padding: 8px 10px;
+        border-radius: 999px;
+      }
+      .brand {
+        color: var(--brand);
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 4px 8px;
+        border-radius: 999px;
+      }
+      .note {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <header>
+          <img id="avatar" class="avatar" alt="avatar" src="" />
+          <div>
+            <h1 id="title">Your Name</h1>
+            <p id="bio" class="bio">간단한 소개 문구를 적어주세요.</p>
+            <div
+              id="badges"
+              style="display: flex; gap: 8px; margin-top: 8px"
+            ></div>
+          </div>
+        </header>
+        <main class="links" id="links"></main>
+        <div class="footer">
+          <span class="tag"
+            >Made with <span class="brand">GitHub Pages</span></span
+          >
+          <div class="theme">
+            <button
+              aria-label="라이트"
+              class="chip"
+              onclick="setTheme('light')"
+            >
+              라이트
+            </button>
+            <button aria-label="다크" class="chip" onclick="setTheme('dark')">
+              다크
+            </button>
+            <button
+              aria-label="시스템"
+              class="chip"
+              onclick="setTheme('system')"
+            >
+              시스템
+            </button>
+          </div>
+        </div>
+        <p class="note">
+          links.json 블록만 수정하면 누구나 쉽게 커스터마이즈 할 수 있어요.
+        </p>
+      </div>
+    </div>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+
+      // ✅ 이 줄이 꼭 있어야 analytics 컴포넌트가 '등록'됩니다
+      import {
+        getAnalytics,
+        isSupported,
+        logEvent,
+      } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-analytics.js";
+
+      // firebaseConfig
+      const firebaseConfig = {
+        apiKey: "AIzaSyCxMZ4o1it510YYDK3ly7gpqULSWQTzniA",
+        authDomain: "linkheaven-ba56e.firebaseapp.com",
+        projectId: "linkheaven-ba56e",
+        storageBucket: "linkheaven-ba56e.firebasestorage.app",
+        messagingSenderId: "823410683817",
+        appId: "1:823410683817:web:bb6980d39a1f5ef072deb8",
+        measurementId: "G-4J80TYRNM0",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+
+      if (typeof window !== "undefined") {
+        isSupported().then((ok) => {
+          if (ok) {
+            const analytics = getAnalytics(app);
+            logEvent(analytics, "page_view");
+            console.log("[OK] analytics initialized");
+          } else {
+            console.warn("Analytics not supported in this environment.");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>로그인</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="card" aria-labelledby="login-title">
+        <h1 id="login-title">관리자 로그인</h1>
+        <p class="lead">Google 계정으로 로그인하여 링크를 관리하세요.</p>
+
+        <div class="actions">
+          <button id="googleLogin" class="btn" type="button">
+            Google로 로그인
+          </button>
+          <button id="logoutBtn" class="btn" type="button">로그아웃</button>
+        </div>
+
+        <div class="meta">
+          <a class="back" href="index.html">← 링크 페이지로 돌아가기</a>
+          <span id="who">로그인 상태 확인 중…</span>
+        </div>
+        <div class="status" id="status"></div>
+      </section>
+    </div>
+
+    <script type="module">
+      // Firebase SDK import
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js";
+
+      // 🔑 Firebase 프로젝트 설정값 붙여넣기
+      const firebaseConfig = {
+        apiKey: "AIzaSyCxMZ4o1it510YYDK3ly7gpqULSWQTzniA",
+        authDomain: "linkheaven-ba56e.firebaseapp.com",
+        projectId: "linkheaven-ba56e",
+        storageBucket: "linkheaven-ba56e.firebasestorage.app",
+        messagingSenderId: "823410683817",
+        appId: "1:823410683817:web:bb6980d39a1f5ef072deb8",
+        measurementId: "G-4J80TYRNM0",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+
+      // 로그인 버튼
+      document.getElementById("googleLogin").onclick = () => {
+        console.log("login click!!");
+        signInWithPopup(auth, provider)
+          .then((result) => {
+            document.getElementById("status").textContent =
+              result.user.displayName + " 님 로그인됨";
+            location.href = "/admin.html";
+          })
+          .catch((err) => console.error(err));
+      };
+
+      // 로그아웃 버튼
+      document.getElementById("logoutBtn").onclick = () => {
+        signOut(auth).then(() => {
+          document.getElementById("status").textContent = "로그아웃됨";
+        });
+      };
+
+      // 로그인 상태 감지
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          document.getElementById(
+            "status"
+          ).textContent = `${user.displayName} 님 로그인 중`;
+        } else {
+          document.getElementById("status").textContent = "로그아웃 상태";
+        }
+      });
+    </script>
+  </body>
+</html>
