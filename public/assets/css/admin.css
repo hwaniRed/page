@@ -1,0 +1,27 @@
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.link-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link-admin-item {
+  border: 1px solid #e3e7ed;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+}
+
+.preview-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #edf1f5;
+}

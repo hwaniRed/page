@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyLink</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      body {
+        background: #f8f9fa;
+      }
+
+      .page-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 16px 60px;
+      }
+
+      .profile-image {
+        width: 104px;
+        height: 104px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+      }
+
+      .link-card {
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+        border: 0;
+        border-radius: 1rem;
+      }
+
+      .link-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+      }
+
+      .link-thumb {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 0.75rem;
+        background: #e9ecef;
+      }
+
+      .share-btns .btn {
+        min-width: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app" class="page-wrap">
+      <section class="text-center mb-4">
+        <img
+          id="profileImage"
+          src="/assets/img/default-profile.png"
+          alt="프로필"
+          class="profile-image mb-3"
+        />
+        <h1 id="pageTitle" class="fw-bold mb-1">MyLink</h1>
+        <p class="text-secondary mb-0">개인 링크 모음</p>
+      </section>
+
+      <section class="mb-4">
+        <div class="input-group input-group-lg shadow-sm">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-search"></i>
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            class="form-control border-start-0"
+            placeholder="링크 검색"
+          />
+        </div>
+      </section>
+
+      <section id="linkList" class="d-flex flex-column gap-3">
+        <!-- JS 렌더링 -->
+      </section>
+
+      <section class="card border-0 shadow-sm rounded-4 mt-4">
+        <div class="card-body">
+          <h2 class="h5 fw-bold mb-3">공유</h2>
+          <div class="share-btns d-flex flex-wrap gap-2">
+            <button
+              id="copyLinkButton"
+              type="button"
+              class="btn btn-outline-dark"
+            >
+              <i class="bi bi-link-45deg me-1"></i>링크 복사
+            </button>
+            <button id="kakaoShareButton" type="button" class="btn btn-warning">
+              <i class="bi bi-chat-dots me-1"></i>카카오 공유
+            </button>
+            <button
+              id="moreShareButton"
+              type="button"
+              class="btn btn-outline-primary"
+            >
+              <i class="bi bi-share me-1"></i>기타 공유
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="businessSection"
+        class="card border-0 shadow-sm rounded-4 mt-4"
+      >
+        <div class="card-body">
+          <h2 id="businessTitle" class="h5 fw-bold mb-3">비즈니스 제안</h2>
+          <p id="businessDescription" class="text-secondary mb-2"></p>
+          <div id="businessEmail"></div>
+        </div>
+      </section>
+
+      <section class="mt-4">
+        <a
+          id="joinButton"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-dark btn-lg w-100 rounded-4 d-none"
+        >
+          가입하기
+        </a>
+      </section>
+    </main>
+
+    <script type="module" src="/assets/js/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
